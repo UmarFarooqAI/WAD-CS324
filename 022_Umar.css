@@ -1,0 +1,42 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 450px;
+    margin: 30px auto;
+}
+
+h1 { color: #0a2b85; }
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+}
+
+.invalid {
+    border: 2px solid red;
+    background: #ffeaea;
+}
+
+.valid {
+    border: 2px solid green;
+}
+
+.focused {
+    background: #eef3ff;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trip Booking Form</title>
+<link rel="stylesheet" href="022_Umar.css">
+</head>
+<body>
+
+<h1>Book a Trip</h1>
+
+<form id="bookingForm">
+
+    <label>Full Name</label>
+    <input type="text" id="fullName">
+    <span class="error" id="nameError"></span>
+
+    <label>Email</label>
+    <input type="text" id="email">
+    <span class="error" id="emailError"></span>
+
+    <label>Phone (03XXXXXXXXX)</label>
+    <input type="text" id="phone">
+    <span class="error" id="phoneError"></span>
+
+    <label>Number of Travelers (1-10)</label>
+    <input type="number" id="travelers">
+    <span class="error" id="travelersError"></span>
+
+    <label>Destination</label>
+    <select id="destination">
+        <option value="">-- Select --</option>
+        <option value="Hunza">Hunza</option>
+        <option value="Murree">Murree</option>
+        <option value="Lahore">Lahore</option>
+    </select>
+    <span class="error" id="destinationError"></span>
+
+    <label>Transport</label>
+    <div>
+        <input type="radio" name="transport" value="Car"> Car
+        <input type="radio" name="transport" value="Bus"> Bus
+        <input type="radio" name="transport" value="Train"> Train
+    </div>
+    <span class="error" id="transportError"></span>
+
+    <div>
+        <input type="checkbox" id="agree"> I agree to the terms
+    </div>
+    <span class="error" id="agreeError"></span>
+
+    <button type="submit">Submit</button>
+</form>
+
+<script src="022_Umar.js"></script>
+</body>
+</html>
