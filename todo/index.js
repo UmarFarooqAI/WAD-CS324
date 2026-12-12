@@ -1,6 +1,8 @@
 import express from "express";
 import "dotenv/config";
 import mongoose from "mongoose";
+import path from "path";
+import ejs from "ejs";
 
 const PORT = 3000;
 const app = express();
@@ -13,8 +15,10 @@ const todoSchema = new mongoose.Schema({
 const Todo = mongoose.model("Todo", todoSchema);
 
 // 2. Middlewares
+app.engine("ejs", ejs.__express);
 app.set("view engine", "ejs");
-app.use(express.static("public"));
+app.set("views", path.join(process.cwd(), "views"));
+app.use(express.static(path.join(process.cwd(), "public")));
 app.use(express.json());
 
 // 3. Database connection with caching (critical for Vercel)
