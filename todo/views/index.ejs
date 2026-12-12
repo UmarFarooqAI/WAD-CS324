@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <title>Todo App</title>
+   <link rel="stylesheet" href="global.css">
+</head>
+<body>
+   <div class="todo-container">
+      <h1>Todo App</h1>
+
+      <!-- Create -->
+      <input type="text" id="title" placeholder="Title">
+      <input type="text" id="description" placeholder="Description">
+      <button onclick="create()">Add Todo</button>
+
+      <hr>
+
+      <!-- List -->
+      <% todos.forEach(t => { %>
+         <h3><%= t.title %></h3>
+         <p><%= t.description %></p>
+         <button onclick='update(<%- JSON.stringify(t) %>)'>Edit</button>
+         <button onclick="remove('<%= t._id %>')">Delete</button>
+      <% }) %>
+   </div>
+
+   <script>
+      async function create() {
+         const title = document.getElementById("title").value;
+         const description = document.getElementById("description").value;
+         await fetch("/todos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, description })
+         });
+         location.reload();
+      }
+
+      async function update(todo) {
+         const title = prompt("New title", todo.title);
+         const description = prompt("New description", todo.description);
+         if (title === null || description === null) return;
+         await fetch("/todos/" + todo._id, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ title, description })
+         });
+         location.reload();
+      }
+
+      async function remove(id) {
+         await fetch("/todos/" + id, { method: "DELETE" });
+         location.reload();
+      }
+   </script>
+</body>
+</html>
